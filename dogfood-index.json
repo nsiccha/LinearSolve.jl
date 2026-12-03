@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "line": {
+    "repo": "nsiccha/LinearSolve.jl",
+    "ref": "dogfood",
+    "sha": "2b9a4378fecb5a7a938aba88b4e0f40a75b0781c"
+  },
+  "upstream": {
+    "repo": "SciML/LinearSolve.jl",
+    "ref": "main",
+    "sha": "7bd199d2d236837465d9b4e9fd23df0499b6d114"
+  },
+  "prepared_at": "2026-12-03T21:22:44.183543+00:00",
+  "problems": [
+    {
+      "id": "docstringextensions-010",
+      "role": "fix",
+      "title": "Allow DocStringExtensions 0.10",
+      "summary": "LinearSolve 5.19.0 restricts DocStringExtensions to 0.9.x. Widening the declared bound to 0.9.3, 0.10 allows resolution with DocStringExtensions 0.10.2 and SciMLSensitivity 7.119.14.",
+      "repairs": [],
+      "upstream_refs": [],
+      "fix": {
+        "branch": "compat-docstringextensions-010",
+        "commits": [
+          {
+            "sha": "2b9a4378fecb5a7a938aba88b4e0f40a75b0781c",
+            "title": "Allow DocStringExtensions 0.10",
+            "original": [
+              "2b9a4378fecb5a7a938aba88b4e0f40a75b0781c"
+            ]
+          }
+        ],
+        "why_together": "One compatibility bound changes; solver implementation and supported 0.9 versions are unchanged."
+      },
+      "depends_on": [],
+      "requires": [
+        {
+          "name": "SciMLBase",
+          "repo": "nsiccha/SciMLBase.jl",
+          "sha": "2b957c12f4b7b48ab835bc1ce0f28435e146489f",
+          "why": "Exact source used in the tested DocStringExtensions 0.10 dependency closure."
+        },
+        {
+          "name": "DocStringExtensions",
+          "repo": "JuliaDocs/DocStringExtensions.jl",
+          "sha": "7c7eb4eb364c26c3dbca3df57a46272aa5742377",
+          "why": "Exact source used in the tested DocStringExtensions 0.10 dependency closure."
+        },
+        {
+          "name": "SciMLOperators",
+          "repo": "SciML/SciMLOperators.jl",
+          "sha": "1059c2d049d0270c8ca8283b3375fd01ec0a64c3",
+          "why": "Exact source used in the tested DocStringExtensions 0.10 dependency closure."
+        },
+        {
+          "name": "SparseConnectivityTracer",
+          "repo": "JuliaDiff/SparseConnectivityTracer.jl",
+          "sha": "5470bb186f9ea73efa2807a9fafd11b866d832f8",
+          "why": "Exact source used in the tested DocStringExtensions 0.10 dependency closure."
+        }
+      ],
+      "validation": [
+        {
+          "base": "7bd199d2d236837465d9b4e9fd23df0499b6d114",
+          "julia": "1.10.12",
+          "tests": [
+            "dependency resolution with SciMLSensitivity 7.119.14 and DocStringExtensions 0.10.2",
+            "canonical acceptance precompile and source audit",
+            "178 LinearSolve documentation entries",
+            "dense LU and QR, sparse KLU solves"
+          ],
+          "result": "passed",
+          "detail": "Canonical acceptance precompile checked 322 entries with zero tolerated failures. All 187 assertions passed, including 178 rendered documentation entries and dense/sparse solve checks. No full test suite, fitting, sampling or AD runtime acceptance was run."
+        }
+      ]
+    }
+  ]
+}
