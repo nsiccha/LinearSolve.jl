@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/LinearSolve.jl",
     "ref": "dogfood",
-    "sha": "2b9a4378fecb5a7a938aba88b4e0f40a75b0781c"
+    "sha": "333b02512afdfa9d788106f8c5daa506b870d4d5"
   },
   "upstream": {
     "repo": "SciML/LinearSolve.jl",
     "ref": "main",
-    "sha": "7bd199d2d236837465d9b4e9fd23df0499b6d114"
+    "sha": "81445fd5d153d085b9f4ad4eee988a4b28b60837"
   },
-  "prepared_at": "2026-12-03T21:22:44.183543+00:00",
+  "prepared_at": "2026-12-05T09:50:00Z",
   "problems": [
     {
       "id": "docstringextensions-010",
@@ -71,6 +71,18 @@
           ],
           "result": "passed",
           "detail": "Canonical acceptance precompile checked 322 entries with zero tolerated failures. All 187 assertions passed, including 178 rendered documentation entries and dense/sparse solve checks. No full test suite, fitting, sampling or AD runtime acceptance was run."
+        },
+        {
+          "base": "81445fd5d153d085b9f4ad4eee988a4b28b60837",
+          "julia": "1.10.12",
+          "bounds": "forced",
+          "tests": [
+            "test/Core/default_algs.jl",
+            "Render every LinearSolve docstring",
+            "dense LU and QR, sparse KLU solves"
+          ],
+          "result": "passed",
+          "detail": "259 of 259 assertions passed: 254 in test/Core/default_algs.jl, rendering all 177 LinearSolve docstring entries, and four dense and sparse solves. Resolved and strictly precompiled with DocStringExtensions 0.10.2, SciMLBase dogfood c20645778f6de618effbdc8d073634f0986a06d9 and upstream SciMLOperators source 1059c2d049d0270c8ca8283b3375fd01ec0a64c3. Mooncake, Reactant, trim and GPU groups and the full package suite were not run."
         }
       ]
     }
