@@ -3,20 +3,20 @@
   "line": {
     "repo": "nsiccha/LinearSolve.jl",
     "ref": "dogfood",
-    "sha": "333b02512afdfa9d788106f8c5daa506b870d4d5"
+    "sha": "4e883aa38f9aeb713e07eede96ae96d54326ad61"
   },
   "upstream": {
     "repo": "SciML/LinearSolve.jl",
     "ref": "main",
-    "sha": "81445fd5d153d085b9f4ad4eee988a4b28b60837"
+    "sha": "ca34f19b7bf7b848b565f4725bf5216cc6874552"
   },
-  "prepared_at": "2026-12-05T09:50:00Z",
+  "prepared_at": "2026-12-12T13:09:47Z",
   "problems": [
     {
       "id": "docstringextensions-010",
       "role": "fix",
       "title": "Allow DocStringExtensions 0.10",
-      "summary": "LinearSolve 5.19.0 restricts DocStringExtensions to 0.9.x. Widening the declared bound to 0.9.3, 0.10 allows resolution with DocStringExtensions 0.10.2 and SciMLSensitivity 7.119.14.",
+      "summary": "LinearSolve 5.19.1 restricts DocStringExtensions to 0.9.x. The fix allows 0.10 and keeps compatibility with the earlier 0.9.3 range.",
       "repairs": [],
       "upstream_refs": [],
       "fix": {
@@ -37,26 +37,20 @@
         {
           "name": "SciMLBase",
           "repo": "nsiccha/SciMLBase.jl",
-          "sha": "2b957c12f4b7b48ab835bc1ce0f28435e146489f",
-          "why": "Exact source used in the tested DocStringExtensions 0.10 dependency closure."
+          "sha": "3f2fe885a840d084c1bfb89ae8ffdcaaf5c169db",
+          "why": "LinearSolve depends on SciMLBase, which also needs its DocStringExtensions 0.10 compatibility fix. This is the revision used for the latest tests."
         },
         {
           "name": "DocStringExtensions",
           "repo": "JuliaDocs/DocStringExtensions.jl",
-          "sha": "7c7eb4eb364c26c3dbca3df57a46272aa5742377",
-          "why": "Exact source used in the tested DocStringExtensions 0.10 dependency closure."
+          "sha": "77c0f7c540b0e642ec158e719fc249d32dbbc73e",
+          "why": "DocStringExtensions 0.10.2 was used to exercise the widened bound."
         },
         {
           "name": "SciMLOperators",
           "repo": "SciML/SciMLOperators.jl",
-          "sha": "1059c2d049d0270c8ca8283b3375fd01ec0a64c3",
-          "why": "Exact source used in the tested DocStringExtensions 0.10 dependency closure."
-        },
-        {
-          "name": "SparseConnectivityTracer",
-          "repo": "JuliaDiff/SparseConnectivityTracer.jl",
-          "sha": "5470bb186f9ea73efa2807a9fafd11b866d832f8",
-          "why": "Exact source used in the tested DocStringExtensions 0.10 dependency closure."
+          "sha": "9779349bf0bf1fad00a6572404c225b33cc1b47a",
+          "why": "The registered 1.30.5 release accepts DocStringExtensions 0.10. Release 1.30.4 required 0.9."
         }
       ],
       "validation": [
@@ -70,7 +64,7 @@
             "dense LU and QR, sparse KLU solves"
           ],
           "result": "passed",
-          "detail": "Canonical acceptance precompile checked 322 entries with zero tolerated failures. All 187 assertions passed, including 178 rendered documentation entries and dense/sparse solve checks. No full test suite, fitting, sampling or AD runtime acceptance was run."
+          "detail": "Canonical acceptance precompile checked 322 entries with zero tolerated failures. All 187 assertions passed, including 178 rendered documentation entries and dense/sparse solve checks. No full test suite, fitting, sampling or AD runtime acceptance was run. That original resolution used SciMLBase at 2b957c12f4b7b48ab835bc1ce0f28435e146489f, DocStringExtensions at 7c7eb4eb364c26c3dbca3df57a46272aa5742377, SciMLOperators at 1059c2d049d0270c8ca8283b3375fd01ec0a64c3, SparseConnectivityTracer at 5470bb186f9ea73efa2807a9fafd11b866d832f8."
         },
         {
           "base": "81445fd5d153d085b9f4ad4eee988a4b28b60837",
@@ -83,6 +77,22 @@
           ],
           "result": "passed",
           "detail": "259 of 259 assertions passed: 254 in test/Core/default_algs.jl, rendering all 177 LinearSolve docstring entries, and four dense and sparse solves. Resolved and strictly precompiled with DocStringExtensions 0.10.2, SciMLBase dogfood c20645778f6de618effbdc8d073634f0986a06d9 and upstream SciMLOperators source 1059c2d049d0270c8ca8283b3375fd01ec0a64c3. Mooncake, Reactant, trim and GPU groups and the full package suite were not run."
+        },
+        {
+          "base": "ca34f19b7bf7b848b565f4725bf5216cc6874552",
+          "julia": "1.10.12",
+          "bounds": "forced",
+          "result": "passed",
+          "tests": [
+            "Render 178 LinearSolve documentation entries with DocStringExtensions 0.10.2",
+            "Dense LU, generic LU, QR and sparse KLU return codes and residuals",
+            "test/Core/genericlu_naive_ldiv.jl",
+            "test/Core/retcodes.jl",
+            "test/Core/lu_refactorization.jl",
+            "test/Core/nonsquare.jl",
+            "test/Core/default_algs.jl"
+          ],
+          "detail": "1230 of 1231 assertions passed on 4e883aa38f9aeb713e07eede96ae96d54326ad61. Tested with the registered releases of DocStringExtensions 0.10.2 and SciMLOperators 1.30.5. The environment used SciMLBase at 3f2fe885a840d084c1bfb89ae8ffdcaaf5c169db. The nonsquare tests ran with FastLapackInterface 2.1.1. These focused checks exclude the full suite and AD backends. The existing StaticArrays QR check in test/Core/retcodes.jl is marked @test_broken and remains broken."
         }
       ]
     }
