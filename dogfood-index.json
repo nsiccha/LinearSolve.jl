@@ -3,56 +3,36 @@
   "line": {
     "repo": "nsiccha/LinearSolve.jl",
     "ref": "dogfood",
-    "sha": "b8c219de21733ce265f9c194c1f4a7175b2b6ffc"
+    "sha": "40f95fc8767c99c8153152897094b0c3cedb23fb"
   },
   "upstream": {
     "repo": "SciML/LinearSolve.jl",
     "ref": "main",
-    "sha": "00bcd8e9106779b198d255570268272abe0943d4"
+    "sha": "821dd3927eabb82018210114a33bf87057d06ec2"
   },
-  "prepared_at": "2026-12-20T11:51:52Z",
+  "prepared_at": "2026-12-26T09:54:12Z",
   "problems": [
     {
       "id": "docstringextensions-010",
       "role": "fix",
-      "title": "Allow DocStringExtensions 0.10",
-      "summary": "LinearSolve 5.21.2 limits DocStringExtensions to 0.9.x. This one-line change also allows 0.10 and keeps 0.9.3 compatibility.",
+      "title": "LinearSolve 5.24.2 added support for DocStringExtensions 0.10",
+      "summary": "Earlier versions capped DocStringExtensions at 0.9.x. Upstream pull request #1622 added the same compatibility change as the fork. The merged tree matches LinearSolve main at version 5.26.1.",
       "repairs": [],
-      "upstream_refs": [],
-      "fix": {
-        "branch": "compat-docstringextensions-010",
-        "commits": [
-          {
-            "sha": "2b9a4378fecb5a7a938aba88b4e0f40a75b0781c",
-            "title": "Allow DocStringExtensions 0.10",
-            "original": [
-              "2b9a4378fecb5a7a938aba88b4e0f40a75b0781c"
-            ]
-          }
-        ],
-        "why_together": "One compatibility bound changes; solver implementation and supported 0.9 versions are unchanged."
-      },
-      "depends_on": [],
-      "requires": [
+      "upstream_refs": [
         {
-          "name": "SciMLBase",
-          "repo": "SciML/SciMLBase.jl",
-          "sha": "d5ea2e65f475bd0b2990abdde40a24850cf4c85f",
-          "why": "SciMLBase 3.60.0 and later accept DocStringExtensions 0.10. The tests used the merged SciMLBase branch with the exact source tree of upstream 3.62.0."
-        },
-        {
-          "name": "DocStringExtensions",
-          "repo": "JuliaDocs/DocStringExtensions.jl",
-          "sha": "77c0f7c540b0e642ec158e719fc249d32dbbc73e",
-          "why": "DocStringExtensions 0.10.2 was used to exercise the widened bound."
-        },
-        {
-          "name": "SciMLOperators",
-          "repo": "SciML/SciMLOperators.jl",
-          "sha": "9779349bf0bf1fad00a6572404c225b33cc1b47a",
-          "why": "The registered 1.30.5 release accepts DocStringExtensions 0.10. Release 1.30.4 required 0.9."
+          "url": "https://github.com/SciML/LinearSolve.jl/pull/1622",
+          "relation": "superseded-by"
         }
       ],
+      "fix": {
+        "originals": [
+          "2b9a4378fecb5a7a938aba88b4e0f40a75b0781c"
+        ],
+        "commits": [],
+        "why_together": "Upstream commit 3fe2923033fac7376575fd40d5e4490ed206cd40 includes the one-line compatibility change. The original fork commit remains in history."
+      },
+      "depends_on": [],
+      "requires": [],
       "validation": [
         {
           "base": "7bd199d2d236837465d9b4e9fd23df0499b6d114",
@@ -110,8 +90,26 @@
             "test/Core/default_algs.jl"
           ],
           "detail": "On b8c219de21733ce265f9c194c1f4a7175b2b6ffc with SciMLBase at cfe27c67bf6b218358f19148ac442ce3bb0a55ed and SciMLOperators 1.30.5, 1,604 checks passed, including 181 documentation entries, eight solve checks and 1,415 assertions in six Core test files. One static-array QR case is marked broken by the suite. Upstream PR #1546 fixed the cache arguments that blocked loading on 12 December. No full package or AD backend run."
+        },
+        {
+          "base": "821dd3927eabb82018210114a33bf87057d06ec2",
+          "julia": "1.10.12",
+          "bounds": "forced",
+          "result": "passed",
+          "tests": [
+            "Render LinearSolve documentation with DocStringExtensions 0.10.2",
+            "Dense LU, QR, generic LU and sparse KLU return codes and residuals",
+            "test/Core/alg_spec.jl",
+            "test/Core/klu_refactor_accuracy.jl",
+            "test/Core/retcodes.jl",
+            "test/Core/lu_refactorization.jl",
+            "test/Core/krylov_workspace_reuse.jl",
+            "test/Core/default_algs.jl"
+          ],
+          "detail": "On 40f95fc8767c99c8153152897094b0c3cedb23fb with SciMLBase 3.63.7 and SciMLOperators 1.31.1, 1,591 checks passed, covering 187 documentation entries, 8 solve checks and 1,396 assertions in six Core files. The existing static-array QR case is marked broken. The last two files ran separately after the first time limit. No full package or AD backend run."
         }
-      ]
+      ],
+      "draft": null
     }
   ]
 }
