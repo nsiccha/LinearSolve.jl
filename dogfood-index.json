@@ -3,20 +3,20 @@
   "line": {
     "repo": "nsiccha/LinearSolve.jl",
     "ref": "dogfood",
-    "sha": "40f95fc8767c99c8153152897094b0c3cedb23fb"
+    "sha": "d07d064366d469b70955ce331cca364bc332e6b7"
   },
   "upstream": {
     "repo": "SciML/LinearSolve.jl",
     "ref": "main",
-    "sha": "821dd3927eabb82018210114a33bf87057d06ec2"
+    "sha": "e76831f96a97911e1e79b712c5af3e6f7d9333e1"
   },
-  "prepared_at": "2026-12-26T09:54:12Z",
+  "prepared_at": "2027-01-02T09:48:13Z",
   "problems": [
     {
       "id": "docstringextensions-010",
       "role": "fix",
       "title": "LinearSolve 5.24.2 added support for DocStringExtensions 0.10",
-      "summary": "Earlier versions capped DocStringExtensions at 0.9.x. Upstream pull request #1622 added the same compatibility change as the fork. The merged tree matches LinearSolve main at version 5.26.1.",
+      "summary": "Earlier versions capped DocStringExtensions at 0.9.x. Upstream pull request #1622 added the same compatibility change as the fork. The merged tree matches LinearSolve main at version 5.26.20.",
       "repairs": [],
       "upstream_refs": [
         {
@@ -107,6 +107,20 @@
             "test/Core/default_algs.jl"
           ],
           "detail": "On 40f95fc8767c99c8153152897094b0c3cedb23fb with SciMLBase 3.63.7 and SciMLOperators 1.31.1, 1,591 checks passed, covering 187 documentation entries, 8 solve checks and 1,396 assertions in six Core files. The existing static-array QR case is marked broken. The last two files ran separately after the first time limit. No full package or AD backend run."
+        },
+        {
+          "base": "d07d064366d469b70955ce331cca364bc332e6b7",
+          "julia": "1.10.12",
+          "bounds": "forced",
+          "result": "passed",
+          "tests": [
+            "Render all LinearSolve documentation with DocStringExtensions 0.10.2",
+            "Dense LU, QR, generic LU and sparse KLU return codes and residuals",
+            "test/Core/alg_spec.jl",
+            "test/Core/klu_refactor_accuracy.jl",
+            "test/Core/lu_refactorization.jl"
+          ],
+          "detail": "All 442 checks passed with SciMLBase 3.67.2 and SciMLOperators 1.32.4. They covered 189 documentation entries, eight direct solve checks and 245 package assertions. The refactorization tests include singular matrices and nonfinite inputs that trigger solver warnings. The full suite and AD backends were outside this run."
         }
       ],
       "draft": null
