@@ -1,5 +1,6 @@
 using LinearSolve
 using LinearAlgebra
+using Krylov: GmresWorkspace
 using SparseArrays
 using Random
 using SciMLLogging
@@ -152,6 +153,26 @@ end
                 A2d_unshifted, zeros(size(A2d_unshifted, 1)), OperatorAssumptions(true)
             ).alg === DAC.SupernodalLUFactorization
 
+            # Weakly shifted 2D 5-pt stencils (ratio 1.0025 / 1.0125) stay on SupernodalLU:
+            # ILU(0)-GMRES takes too many iterations to beat direct LU on refactor / re-solve.
+            for weak_shift in (0.01, 0.05)
+                A2d_weak = _ilu0_test_lap2d_5pt(125; shift = weak_shift)
+                @test LinearSolve.defaultalg(
+                    A2d_weak, zeros(size(A2d_weak, 1)), OperatorAssumptions(true)
+                ).alg === DAC.SupernodalLUFactorization
+            end
+
+            # Neumann-boundary 2D FD at N = 40_000 with δ = 0.01 (ratio 1.0025) stays direct.
+            d_neu = fill(2.0, 200)
+            d_neu[1] = 1.0
+            d_neu[end] = 1.0
+            T_neu = spdiagm(-1 => fill(-1.0, 199), 0 => d_neu, 1 => fill(-1.0, 199))
+            I_neu = sparse(I, 200, 200)
+            A2d_neu_weak = kron(I_neu, T_neu) + kron(T_neu, I_neu) + 0.01 * I
+            @test LinearSolve.defaultalg(
+                A2d_neu_weak, zeros(size(A2d_neu_weak, 1)), OperatorAssumptions(true)
+            ).alg === DAC.SupernodalLUFactorization
+
             A2d_large = _ilu0_test_lap2d_5pt(125; shift = 0.1)
             @test size(A2d_large, 1) >= 15_000
             @test LinearSolve.defaultalg(
@@ -190,6 +211,21 @@ end
         @inferred init(LinearProblem(A_small, ones(size(A_small, 1))), nothing)
         @inferred init(LinearProblem(A3d, b3d), nothing)
         @inferred solve(LinearProblem(A3d, b3d))
+    end
+
+    @testset "Sparse ILU(0)-GMRES cache constructors" begin
+        T = ComplexF32
+        A = SparseMatrixCSC{T, Int32}(spdiagm(0 => T[2, 3]))
+        b = view(T[2, 3, 0], 1:2)
+        alg = LinearSolve.DefaultLinearSolver(DAC.KrylovJL_GMRES_ILU0)
+        c = @inferred LinearSolve._init_sparse_ilu0_gmres_cacheval(alg, A, b)
+        @test c.ws === nothing
+        ws = GmresWorkspace(A, b)
+        filled = @inferred LinearSolve._SparseILU0GMRESCache(c.precs, ws, false, false)
+        @test typeof(filled) === typeof(c)
+        @test filled.ws === ws
+        @test typeof(@inferred LinearSolve._fresh_sparse_ilu0_gmres_cache(filled)) === typeof(c)
+        @test_throws MethodError LinearSolve._SparseILU0GMRESCache(c.precs, nothing, false, false)
     end
 
     @testset "Accuracy across all 4 BLAS element types" begin
